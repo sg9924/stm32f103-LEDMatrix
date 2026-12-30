@@ -10,6 +10,7 @@
 void LEDMatrix_init(SPI_RegDef* SPI, uint8_t data_pin, uint8_t load_pin, uint8_t clock_pin);
 void LEDMatrix_SetBrightness(uint8_t level);
 void LEDMatrix_Clear(void);
+void LEDMatrix_Fill(void);
 void LEDMatrix_SetPixel(uint8_t x, uint8_t y, uint8_t state);
 void LEDMatrix_Update(void);
 

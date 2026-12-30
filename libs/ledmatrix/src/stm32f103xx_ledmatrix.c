@@ -11,7 +11,8 @@ static uint8_t modules = 1;                     //current no of modules
 //Initialize LED Matrix
 void LEDMatrix_init(SPI_RegDef* SPI, uint8_t data_pin, uint8_t load_pin, uint8_t clock_pin)
 {
-    MAX7219_init(&hM, SPI1, data_pin, load_pin, clock_pin, 1);
+    modules = 1; //no of modules / daisy chain count
+    MAX7219_init(&hM, SPI1, data_pin, load_pin, clock_pin, modules);
 }
 
 
@@ -37,15 +38,32 @@ void LEDMatrix_Clear(void)
 
 
 
+void LEDMatrix_Fill(void)
+{
+    MAX7219_Clear();
+    for(uint8_t row = 0; row < 8; row++)
+    {
+        //data sent first ends in the farthest module
+        for(int8_t m = modules - 1; m >= 0; m--)
+            fb[m][row] = 0xFF;
+    }
+}
+
+
+
 //Set Pixel in a certain position
 //x: column position
 //y: row position
 void LEDMatrix_SetPixel(uint8_t x, uint8_t y, uint8_t state)
 {
+    if(state > 1) return;
+    if(x > (modules * 7) || y > 7) return;  //invalid coordinates
+
     //mask for the position of the pixel needed to be set
-    //x%8 gives the pixel position in the column (from left to right)
+    //x%8 gives the pixel position in the column
     //x/8 gives the module
-    uint8_t mask = 0x80 >> (x%8);
+    uint8_t mask = 0x80 >> ((7-x)%8);  //from left to right
+    //uint8_t mask = 0x80 >> (x%8);    //from right to left
 
     //x/8: selects the module (0 to max from left to right)
     //ON
