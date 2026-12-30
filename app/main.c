@@ -16,37 +16,33 @@ int main()
 
     while(1)
     {
+        //Animation 1
         for(uint8_t x = 0; x < 8; x++)
         {
             for(uint8_t y = 0; y < 8; y++)
             {
-                LEDMatrix_SetPixel(x, y, 1);
+                LEDMatrix_SetPixel(x, y, 1); //switch on pixels
                 LEDMatrix_Update();
-
                 Systick_delay(100);
             }
         }
+        LEDMatrix_Clear();  //updates in buffer
+        LEDMatrix_Update(); //buffer is loaded into the display
+        Systick_delay(1000);
 
-        LEDMatrix_Clear();
-
-        /*
-        MAX7219_Write(1, 0x80);
+        //Animation 2
+        LEDMatrix_Fill();
+        LEDMatrix_Update();
         Systick_delay(1000);
-        MAX7219_Write(2, 0x40);
-        Systick_delay(1000);
-        MAX7219_Write(3, 0x20);
-        Systick_delay(1000);
-        MAX7219_Write(4, 0x10);
-        Systick_delay(1000);
-        MAX7219_Write(5, 0x08);
-        Systick_delay(1000);
-        MAX7219_Write(6, 0x04);
-        Systick_delay(1000);
-        MAX7219_Write(7, 0x02);
-        Systick_delay(1000);
-        MAX7219_Write(8, 0x01);
-        Systick_delay(1000);
-        */
+        for(uint8_t x = 0; x < 8; x++)
+        {
+            for(uint8_t y = 0; y < 8; y++)
+            {
+                LEDMatrix_SetPixel(x, y, 0); //switch off pixels
+                LEDMatrix_Update();
+                Systick_delay(100);
+            }
+        }
     }
 
     return 0;
