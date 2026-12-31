@@ -12,14 +12,17 @@
 int main()
 {
     board_init();
-    LEDMatrix_init(SPI1, MOSI_PIN, CS_PIN, SCK_PIN);
+    LEDMatrix_init(SPI1, MOSI_PIN, CS_PIN, SCK_PIN, 2);
+    LEDMatrix_SetLayout(2, 1);
+    LEDMatrix_ConfigModule(0, (Matrix_Module_t){0, 0, ROT_0, 0});  //module 1
+    LEDMatrix_ConfigModule(1, (Matrix_Module_t){1, 0, ROT_0, 0});  //module 2
 
     while(1)
     {
         //Animation 1
-        for(uint8_t x = 0; x < 8; x++)
+        for(uint8_t x = 0; x < (8 * LEDMatrix_GetGridCols()); x++)
         {
-            for(uint8_t y = 0; y < 8; y++)
+            for(uint8_t y = 0; y < (8 * LEDMatrix_GetGridRows()); y++)
             {
                 LEDMatrix_SetPixel(x, y, 1); //switch on pixels
                 LEDMatrix_Update();
@@ -34,9 +37,9 @@ int main()
         LEDMatrix_Fill();
         LEDMatrix_Update();
         Systick_delay(1000);
-        for(uint8_t x = 0; x < 8; x++)
+        for(uint8_t x = 0; x < (8 * LEDMatrix_GetGridCols()); x++)
         {
-            for(uint8_t y = 0; y < 8; y++)
+            for(uint8_t y = 0; y < (8 * LEDMatrix_GetGridRows()); y++)
             {
                 LEDMatrix_SetPixel(x, y, 0); //switch off pixels
                 LEDMatrix_Update();
