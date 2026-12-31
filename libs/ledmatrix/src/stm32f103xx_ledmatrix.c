@@ -4,15 +4,15 @@
 
 
 static MAX7219_Handle hM;
-static uint8_t fb[MAX_NO_OF_MODULES][8];    //frame buffer
-static uint8_t modules = 1;                     //current no of modules
+static uint8_t        fb[MAX_NO_OF_MODULES][8];    //frame buffer
+static uint8_t        modules = 1;                 //current no of modules
 
 
 //Initialize LED Matrix
-void LEDMatrix_init(SPI_RegDef* SPI, uint8_t data_pin, uint8_t load_pin, uint8_t clock_pin)
+void LEDMatrix_init(SPI_RegDef* SPI, uint8_t data_pin, uint8_t load_pin, uint8_t clock_pin, uint8_t no_of_modules)
 {
-    modules = 1; //no of modules / daisy chain count
-    MAX7219_init(&hM, SPI1, data_pin, load_pin, clock_pin, modules);
+    modules = no_of_modules; //no of modules / daisy chain count
+    MAX7219_init(&hM, SPI1, data_pin, load_pin, clock_pin, no_of_modules);
 }
 
 
@@ -83,6 +83,6 @@ void LEDMatrix_Update(void)
         //data sent first ends in the farthest module
         for(int8_t m = modules - 1; m >= 0; m--)
             MAX7219_Write(row + 1, fb[m][row]);
-        //MAX7219_Load();
+        MAX7219_Load();
     }
 }
