@@ -85,14 +85,15 @@ void LEDMatrix_Fill(void)
 //Set a Pixel in the frame buffer
 //x: column position
 //y: row position
-void LEDMatrix_SetPixel(uint8_t x, uint8_t y, uint8_t state)
+void LEDMatrix_SetPixel(int8_t x, int8_t y, uint8_t state)
 {
     if(state > 1) return;
-    if(x > (grid_cols * 8) || y > (grid_rows * 8)) return;  //invalid coordinates
+    if(x >= (grid_cols * 8) || y >= (grid_rows * 8)) return;  //invalid coordinates
+    if(x < 0 || y < 0) return;                              //negative corrdinates
 
     uint16_t fb_index   = y * grid_cols + x/8;
-    uint8_t  pixel_mask = 0x80 >> ((7-x) % 8);   //from left to right
-    //uint8_t  pixel_mask = 0x80 >> ((7-x) % 8); //from right to left
+    uint8_t  pixel_mask = 0x80 >> (7- (x % 8));   //from left to right
+    //uint8_t  pixel_mask = 0x80 >> (x % 8);      //from right to left
 
     if(state) fb[fb_index] |= pixel_mask;
     else      fb[fb_index] &= ~pixel_mask;

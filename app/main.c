@@ -13,9 +13,9 @@ int main()
 {
     board_init();
     LEDMatrix_init(SPI1, MOSI_PIN, CS_PIN, SCK_PIN, 2);
-    LEDMatrix_SetLayout(2, 1);
+    LEDMatrix_SetLayout(1, 2);
     LEDMatrix_ConfigModule(0, (Matrix_Module_t){0, 0, ROT_0, 0});  //module 1
-    LEDMatrix_ConfigModule(1, (Matrix_Module_t){1, 0, ROT_0, 0});  //module 2
+    LEDMatrix_ConfigModule(1, (Matrix_Module_t){0, 1, ROT_180, 0});  //module 2
 
     while(1)
     {
